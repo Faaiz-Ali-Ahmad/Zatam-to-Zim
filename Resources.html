@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zat.am - Resources</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+    body{--text-main:#f7fbff;--text-soft:#d9ead9;--text-muted:#b9d0bd;--glass:rgba(9,24,18,.82);--glass-soft:rgba(255,255,255,.09);--line:rgba(155,231,166,.28);--accent:#b7f36d;--accent-2:#5ee0b7;--accent-3:#ffd166;--button:linear-gradient(135deg,#1f7a3c,#5ee0b7);--shadow:rgba(0,0,0,.34);min-height:100vh;color:var(--text-main);overflow-x:hidden;cursor:none;padding-top:76px;background:radial-gradient(circle at 18% 15%,rgba(94,224,183,.18),transparent 24%),radial-gradient(circle at 82% 16%,rgba(255,209,102,.14),transparent 22%),linear-gradient(180deg,#03130d 0%,#082419 58%,#020805 100%)}
+    body.theme-day{--text-main:#14351d;--text-soft:#315c36;--text-muted:#4b704c;--glass:rgba(255,255,255,.84);--glass-soft:rgba(255,255,255,.68);--line:rgba(60,132,67,.22);--accent:#2e8f42;--accent-2:#26aeb3;--accent-3:#f5a623;--button:linear-gradient(135deg,#2e8f42,#26aeb3);--shadow:rgba(42,91,43,.18);background:radial-gradient(circle at 16% 10%,rgba(255,225,133,.48),transparent 18%),radial-gradient(circle at 86% 18%,rgba(112,205,232,.22),transparent 24%),linear-gradient(180deg,#fff9d7 0%,#e2f9cd 36%,#b8eeb9 70%,#83c879 100%)}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.68;background-image:radial-gradient(ellipse at 50% 100%,rgba(5,44,22,.9) 0 12%,transparent 13%),radial-gradient(ellipse at 50% 100%,rgba(12,78,39,.78) 0 18%,transparent 19%),radial-gradient(circle,rgba(183,243,109,.35) 0 1px,transparent 1.7px);background-position:0 100%,60px 100%,0 0;background-size:220px 120px,260px 145px,118px 118px}
+    body.theme-day::before{opacity:.72;background-image:radial-gradient(ellipse at 20% 18%,rgba(255,255,255,.42) 0 8%,transparent 9%),radial-gradient(ellipse at 78% 22%,rgba(255,255,255,.34) 0 9%,transparent 10%),radial-gradient(circle,rgba(255,255,255,.56) 0 1px,transparent 1.9px);background-size:100% 100%,100% 100%,118px 118px}
+    .cursor-dot,.cursor-ring{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);transition:width .18s ease,height .18s ease,border-color .18s ease}.cursor-dot{width:8px;height:8px;background:var(--accent-3);box-shadow:0 0 16px var(--accent-3)}.cursor-ring{width:34px;height:34px;border:2px solid color-mix(in srgb,var(--accent-2) 70%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}body.cursor-active .cursor-ring{width:48px;height:48px;border-color:var(--accent-3)}a,button{cursor:none}
+    header{height:76px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:0 32px;position:fixed;top:0;left:0;right:0;width:100%;z-index:10;background:var(--glass);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 8px 24px var(--shadow)}
+    .logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.logo-mark{width:58px;height:42px;position:relative}.circle{position:absolute;width:30px;height:30px;border:2px solid;border-radius:50%;opacity:.85}.c1{border-color:#f6b23b;left:0;top:5px}.c2{border-color:#e86c5b;left:14px;top:0}.c3{border-color:#7188a8;left:24px;top:12px}.logo-text h1{font-size:28px;line-height:24px;font-weight:800}.logo-text span:nth-child(1){color:#f16945}.logo-text span:nth-child(2){color:#5ee0b7}.logo-text span:nth-child(3){color:var(--text-main)}.logo-text p{font-size:12px;color:var(--text-muted);margin-top:4px}
+    nav{justify-self:center;display:flex;gap:32px;font-weight:700}nav a{color:var(--text-main);text-decoration:none;padding:28px 0;position:relative}nav a.active::after{content:"";position:absolute;left:0;bottom:18px;width:100%;height:3px;background:var(--accent-3);border-radius:999px}
+    .header-actions{display:flex;align-items:center;gap:10px}.theme-btn,.lang-btn{height:40px;border-radius:14px;padding:0 16px;border:1.5px solid var(--line);font-weight:900;color:var(--text-main);background:var(--glass-soft)}.theme-btn{background:var(--button);color:white;border:0}
+    .page{max-width:1180px;margin:0 auto;padding:54px 28px}.hero{margin-bottom:26px}.badge{display:inline-flex;padding:9px 14px;border-radius:999px;background:var(--button);font-weight:900;margin-bottom:16px}h2{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02}.lead{max-width:790px;color:var(--text-soft);font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.55;margin-top:16px}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.resource-card{min-height:230px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--glass);box-shadow:0 16px 34px var(--shadow);backdrop-filter:blur(10px);transition:transform .18s ease,border-color .18s ease}.resource-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent-3) 68%,var(--line))}.resource-card b{display:block;color:var(--accent-3);font-size:1.25rem;margin-bottom:10px}.resource-card p{color:var(--text-soft);line-height:1.5}.resource-card ul{margin-top:14px;padding-left:20px;color:var(--text-muted);line-height:1.7}
+    .ambient-effects,.falling-leaves{position:fixed;inset:0;overflow:hidden;pointer-events:none}.ambient-effects{z-index:0}.falling-leaves{z-index:1}.ambient-effects span,.falling-leaves .leaf{position:absolute;display:block}.moon-sun{right:8%;top:12%;width:72px;height:72px;border-radius:50%;background:#f6d77a;box-shadow:0 0 54px rgba(255,209,102,.38);opacity:.42}.soft-glow{left:7%;bottom:12%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(94,224,183,.25),transparent 68%);filter:blur(2px);animation:gentleFloat 8s ease-in-out infinite}.firefly{width:7px;height:7px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 18px var(--accent-3);animation:gentleFloat 5s ease-in-out infinite}.firefly.f1{left:18%;top:22%;animation-delay:-.8s}.firefly.f2{left:52%;top:16%;animation-delay:-2.4s}.firefly.f3{right:18%;bottom:24%;animation-delay:-3.2s}.ambient-effects .leaf{width:13px;height:22px;border-radius:100% 0 100% 0;background:var(--accent);opacity:.26;animation:slowLeaf 9s ease-in-out infinite}.ambient-effects .leaf.l1{left:28%;top:18%;animation-delay:-2s}.ambient-effects .leaf.l2{right:28%;top:42%;animation-delay:-5s}.falling-leaves .leaf{top:-8vh;width:16px;height:24px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,rgba(255,255,255,.42),transparent 34%),linear-gradient(135deg,var(--accent),var(--accent-3));box-shadow:0 0 18px rgba(183,243,109,.32);opacity:.32;transform-origin:50% 20%;animation:leafFall var(--fall-duration,16s) linear infinite;animation-delay:var(--fall-delay,0s)}.falling-leaves .leaf::after{content:"";position:absolute;left:48%;top:3px;width:1px;height:18px;background:rgba(247,251,255,.28);transform:rotate(18deg);opacity:.55}.falling-leaves .leaf:nth-child(1){left:6%;--fall-duration:19s;--fall-delay:-4s}.falling-leaves .leaf:nth-child(2){left:18%;--fall-duration:15s;--fall-delay:-10s;width:13px;height:20px}.falling-leaves .leaf:nth-child(3){left:34%;--fall-duration:22s;--fall-delay:-7s;opacity:.24}.falling-leaves .leaf:nth-child(4){left:49%;--fall-duration:17s;--fall-delay:-14s;width:12px;height:19px}.falling-leaves .leaf:nth-child(5){left:63%;--fall-duration:21s;--fall-delay:-2s}.falling-leaves .leaf:nth-child(6){left:78%;--fall-duration:16s;--fall-delay:-11s;width:14px;height:21px}.falling-leaves .leaf:nth-child(7){left:91%;--fall-duration:24s;--fall-delay:-6s;opacity:.22}body.theme-day .moon-sun{background:#ffb83d;box-shadow:0 0 54px rgba(255,184,61,.58);opacity:.62}@keyframes gentleFloat{0%,100%{transform:translate3d(0,0,0);opacity:.4}50%{transform:translate3d(12px,-16px,0);opacity:.9}}@keyframes slowLeaf{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-14px,18px,0) rotate(18deg)}}@keyframes leafFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg)}35%{transform:translate3d(38px,38vh,0) rotate(118deg)}70%{transform:translate3d(-24px,76vh,0) rotate(244deg)}100%{transform:translate3d(30px,112vh,0) rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.falling-leaves .leaf,.firefly,.soft-glow,.ambient-effects .leaf{animation:none;display:none}}
+    @media(max-width:960px){body{padding-top:178px}header{height:auto;grid-template-columns:1fr;justify-items:center;padding:16px}nav{gap:18px;flex-wrap:wrap}.header-actions{justify-content:center}.resource-grid{grid-template-columns:1fr}}@media(pointer:coarse){body{cursor:auto}a,button{cursor:pointer}.cursor-dot,.cursor-ring{display:none}}
+  </style>
+</head>
+<body>
+  <div class="ambient-effects" aria-hidden="true"><span class="moon-sun"></span><span class="soft-glow"></span><span class="firefly f1"></span><span class="firefly f2"></span><span class="firefly f3"></span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+  <div class="falling-leaves" aria-hidden="true"><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div><div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <header>
+    <a class="logo" href="HomePage.html"><div class="logo-mark"><div class="circle c1"></div><div class="circle c2"></div><div class="circle c3"></div></div><div class="logo-text"><h1><span>za</span><span>t</span><span>.am</span></h1><p>Sanskrit Games</p></div></a>
+    <nav><a href="HomePage.html" data-i18n="navGames">Games</a><a href="About.html" data-i18n="navAbout">About</a><a href="Resources.html" class="active" data-i18n="navResources">Resources</a><a href="Leaderboard.html" data-i18n="navLeaderboard">Leaderboard</a><a href="Contact.html" data-i18n="navContact">Contact</a></nav>
+    <div class="header-actions"><button class="theme-btn" id="themeBtn">Night</button><button class="lang-btn" id="langBtn">EN / SA</button></div>
+  </header>
+  <main class="page">
+    <section class="hero"><span class="badge" data-i18n="badge">Learning Resources</span><h2 data-i18n="title">Learning Resources</h2><p class="lead" data-i18n="lead">Use these quick guides, practice ideas, and game tips to support your Sanskrit learning journey.</p></section>
+    <section class="resource-grid">
+      <article class="resource-card"><b data-i18n="card1Title">Letters & Sounds</b><p data-i18n="card1Text">Start with vowels, consonants, pronunciation, and simple recognition practice.</p><ul><li data-i18n="card1A">Open Guide</li><li data-i18n="card1B">Beginner</li></ul></article>
+      <article class="resource-card"><b data-i18n="card2Title">Word Practice</b><p data-i18n="card2Text">Review common nouns, verbs, and short phrases before playing word games.</p><ul><li data-i18n="card2A">Open Guide</li><li data-i18n="card2B">Vocabulary</li></ul></article>
+      <article class="resource-card"><b data-i18n="card3Title">Memory Tips</b><p data-i18n="card3Text">Use repetition, visual cards, and short daily sessions to remember new words.</p><ul><li data-i18n="card3A">Open Guide</li><li data-i18n="card3B">Memory</li></ul></article>
+      <article class="resource-card"><b data-i18n="card4Title">Puzzle Strategy</b><p data-i18n="card4Text">Practise focus and sequencing with puzzle games before moving to harder activities.</p><ul><li data-i18n="card4A">Play Puzzle</li><li data-i18n="card4B">Game Help</li></ul></article>
+      <article class="resource-card"><b data-i18n="card5Title">Daily Routine</b><p data-i18n="card5Text">Try five minutes of letters, five minutes of words, then one short game session.</p><ul><li data-i18n="card5A">Practice</li></ul></article>
+      <article class="resource-card"><b data-i18n="card6Title">Improve Your Rank</b><p data-i18n="card6Text">Play regularly, complete games quickly, and track your improvement on the leaderboard.</p><ul><li data-i18n="card6A">View Leaderboard</li><li data-i18n="card6B">Scores</li></ul></article>
+    </section>
+  </main>
+  <script>
+    const translations = {
+      en: {
+        navGames: "Games",
+        navAbout: "About",
+        navResources: "Resources",
+        navLeaderboard: "Leaderboard",
+        navContact: "Contact",
+        badge: "Learning Resources",
+        title: "Learning Resources",
+        lead: "Use these quick guides, practice ideas, and game tips to support your Sanskrit learning journey.",
+        card1Title: "Letters & Sounds",
+        card1Text: "Start with vowels, consonants, pronunciation, and simple recognition practice.",
+        card1A: "Open Guide",
+        card1B: "Beginner",
+        card2Title: "Word Practice",
+        card2Text: "Review common nouns, verbs, and short phrases before playing word games.",
+        card2A: "Open Guide",
+        card2B: "Vocabulary",
+        card3Title: "Memory Tips",
+        card3Text: "Use repetition, visual cards, and short daily sessions to remember new words.",
+        card3A: "Open Guide",
+        card3B: "Memory",
+        card4Title: "Puzzle Strategy",
+        card4Text: "Practise focus and sequencing with puzzle games before moving to harder activities.",
+        card4A: "Play Puzzle",
+        card4B: "Game Help",
+        card5Title: "Daily Routine",
+        card5Text: "Try five minutes of letters, five minutes of words, then one short game session.",
+        card5A: "Practice",
+        card6Title: "Improve Your Rank",
+        card6Text: "Play regularly, complete games quickly, and track your improvement on the leaderboard.",
+        card6A: "View Leaderboard",
+        card6B: "Scores",
+        langButton: "EN / SA"
+      },
+      sa: {
+        navGames: "क्रीडाः",
+        navAbout: "विषये",
+        navResources: "संसाधनानि",
+        navLeaderboard: "श्रेष्ठसूची",
+        navContact: "सम्पर्कः",
+        badge: "अध्ययन-संसाधनानि",
+        title: "अध्ययन-संसाधनानि",
+        lead: "एते शीघ्रमार्गदर्शकाः, अभ्यासविचाराः, क्रीडासूचनाः च संस्कृत-अध्ययन-यात्रायां सहायकाः भवन्ति।",
+        card1Title: "अक्षराणि ध्वनयः च",
+        card1Text: "स्वरैः, व्यञ्जनैः, उच्चारणेन, सरल-परिचय-अभ्यासेन च आरभस्व।",
+        card1A: "मार्गदर्शकं उद्घाटय",
+        card1B: "आरम्भकः",
+        card2Title: "शब्दाभ्यासः",
+        card2Text: "शब्दक्रीडाभ्यः पूर्वं सामान्यानि नामानि, क्रियापदानि, लघुवाक्यानि च पश्य।",
+        card2A: "मार्गदर्शकं उद्घाटय",
+        card2B: "शब्दसंग्रहः",
+        card3Title: "स्मृतिसूचनाः",
+        card3Text: "नूतनशब्दान् स्मर्तुं पुनरावृत्तिं, चित्रपत्राणि, लघुदैनिकसत्राणि च उपयुज्यस्व।",
+        card3A: "मार्गदर्शकं उद्घाटय",
+        card3B: "स्मृतिः",
+        card4Title: "प्रहेलिका-युक्तिः",
+        card4Text: "कठिनतरक्रियाभ्यः पूर्वं प्रहेलिकाक्रीडाभिः एकाग्रतां क्रमबोधं च अभ्यासय।",
+        card4A: "प्रहेलिकां क्रीड",
+        card4B: "क्रीडासहाय्यम्",
+        card5Title: "दैनिक-अभ्यासः",
+        card5Text: "पञ्च निमेषान् अक्षराणि, पञ्च निमेषान् शब्दान्, ततः एकं लघु-क्रीडासत्रं कुरु।",
+        card5A: "अभ्यासः",
+        card6Title: "स्वस्थानं वर्धय",
+        card6Text: "नियमितं क्रीड, क्रीडाः शीघ्रं पूर्णाः कुरु, श्रेष्ठसूच्यां स्वप्रगतिं पश्य।",
+        card6A: "श्रेष्ठसूचीं पश्य",
+        card6B: "अङ्काः",
+        langButton: "SA / EN"
+      }
+    };
+    let lang=localStorage.getItem("zatamLanguage")||"en";let theme=localStorage.getItem("zatamForestTheme")||"night";const themeBtn=document.getElementById("themeBtn"),langBtn=document.getElementById("langBtn");
+    function applyTheme(){document.body.classList.toggle("theme-day",theme==="day");themeBtn.textContent=theme==="day"?"Day":"Night";localStorage.setItem("zatamForestTheme",theme)}
+    function updateLang(){const t=translations[lang]||translations.en;document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t[el.dataset.i18n]});langBtn.textContent=t.langButton;localStorage.setItem("zatamLanguage",lang)}
+    themeBtn.addEventListener("click",()=>{theme=theme==="day"?"night":"day";applyTheme()});langBtn.addEventListener("click",()=>{lang=lang==="en"?"sa":"en";updateLang()});
+    const dot=document.getElementById("cursorDot"),ring=document.getElementById("cursorRing");let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;dot.style.left=`${x}px`;dot.style.top=`${y}px`});document.querySelectorAll("a,button,.resource-card").forEach(el=>{el.addEventListener("pointerenter",()=>document.body.classList.add("cursor-active"));el.addEventListener("pointerleave",()=>document.body.classList.remove("cursor-active"))});function animateCursor(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.left=`${rx}px`;ring.style.top=`${ry}px`;requestAnimationFrame(animateCursor)}applyTheme();updateLang();animateCursor();
+  </script>
+</body>
+</html>

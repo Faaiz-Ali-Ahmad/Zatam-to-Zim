@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zat.am - Leaderboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #fffaf2;
+      color: #09264a;
+      padding-top: 76px;
+    }
+
+    header {
+      height: 76px;
+      background: white;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 0 32px;
+      border-bottom: 1px solid #eadfce;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-mark {
+      width: 58px;
+      height: 42px;
+      position: relative;
+    }
+
+    .circle {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border: 2px solid;
+      border-radius: 50%;
+      opacity: 0.75;
+    }
+
+    .c1 { border-color: #f6b23b; left: 0; top: 5px; }
+    .c2 { border-color: #e86c5b; left: 14px; top: 0; }
+    .c3 { border-color: #7188a8; left: 24px; top: 12px; }
+
+    .logo-text h1 {
+      font-size: 28px;
+      line-height: 24px;
+      font-weight: 800;
+    }
+
+    .logo-text span:nth-child(1) { color: #f16945; }
+    .logo-text span:nth-child(2) { color: #2f6dff; }
+    .logo-text span:nth-child(3) { color: #111; }
+
+    .logo-text p {
+      font-size: 12px;
+      color: #39415c;
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 42px;
+      font-weight: 600;
+      color: #18284a;
+      justify-self: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: inherit;
+      padding: 28px 0;
+      position: relative;
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 18px;
+      width: 100%;
+      height: 3px;
+      background: #f6b23b;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: end;
+    }
+
+    .lang-btn,
+    .theme-btn,
+    .login-btn {
+      height: 40px;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: white;
+      border: 1.5px solid #222;
+      color: #111;
+    }
+
+    .theme-btn {
+      background: #1f7a3c;
+      border: 0;
+      color: white;
+      font-weight: 900;
+    }
+
+    .login-btn {
+      background: #0b2b4f;
+      color: white;
+      border: none;
+    }
+
+    .user-profile {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1.5px solid #0b2b4f;
+      border-radius: 16px;
+      padding: 5px 8px 5px 5px;
+    }
+
+    .user-profile img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f6b23b;
+      background: #ffe1a5;
+    }
+
+    #userName {
+      max-width: 120px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b2b4f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #logoutBtn {
+      background: #f6b23b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    #logoutBtn:hover {
+      background: #ef6945;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 42px 40px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 24px;
+    }
+
+    .trophy {
+      font-size: 92px;
+    }
+
+    .hero h2 {
+      font-family: Georgia, serif;
+      font-size: 48px;
+      color: #0b2b4f;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #24394f;
+      font-weight: 600;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 28px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      min-width: 135px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid #e1dfda;
+      background: white;
+      color: #0b2b4f;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    .tab.active {
+      background: #0b2b4f;
+      color: white;
+    }
+
+    .leaderboard-card,
+    .side-card,
+    .info-card {
+      background: white;
+      border: 1px solid #eadfce;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .leaderboard-card {
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: #263755;
+      border-bottom: 1px solid #eee5d8;
+      background: white;
+    }
+
+    td {
+      padding: 16px 18px;
+      border-bottom: 1px solid #f0e9de;
+      vertical-align: middle;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(1) { background: #fff5df; }
+    tbody tr:nth-child(2) { background: #f7f9ff; }
+    tbody tr:nth-child(3) { background: #fff8ed; }
+
+    .rank {
+      font-size: 22px;
+      width: 80px;
+      text-align: center;
+    }
+
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffe1a5;
+      border: 2px solid #f6b23b;
+    }
+
+    .player-name {
+      color: #0b2b4f;
+      font-size: 16px;
+    }
+
+    .player-email {
+      font-size: 12px;
+      color: #65738a;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .game-name {
+      color: #24394f;
+      font-size: 14px;
+    }
+
+    .points {
+      color: #b85c00;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .view-more {
+      display: block;
+      margin: 16px auto;
+      padding: 10px 36px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      background: white;
+      color: #0b2b4f;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-card {
+      padding: 18px;
+    }
+
+    .side-card h3 {
+      margin-bottom: 14px;
+      color: #0b2b4f;
+      font-size: 17px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-row img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f6b23b;
+      background: #ffe1a5;
+    }
+
+    .profile-row h4 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .profile-row p {
+      font-size: 12px;
+      color: #65738a;
+      word-break: break-all;
+    }
+
+    .my-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 18px;
+      text-align: center;
+      border-top: 1px solid #eee5d8;
+      padding-top: 14px;
+      gap: 8px;
+    }
+
+    .my-stats strong {
+      display: block;
+      font-size: 19px;
+      color: #0b2b4f;
+      margin-bottom: 4px;
+    }
+
+    .my-stats span {
+      font-size: 12px;
+      color: #65738a;
+      font-weight: 700;
+    }
+
+    .filter-row,
+    .point-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #263755;
+      cursor: pointer;
+    }
+
+    .filter-row.active {
+      background: #eef1ff;
+      margin: 0 -8px;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .point-row strong {
+      color: #315fd9;
+    }
+
+    .bottom-info {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      padding: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      font-size: 32px;
+    }
+
+    .info-card h4 {
+      color: #8b4b10;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .info-card p {
+      font-size: 12px;
+      color: #24394f;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .empty {
+      padding: 30px;
+      text-align: center;
+      color: #65738a;
+    }
+
+    @media (max-width: 1000px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-info {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding-top: 178px;
+      }
+
+      header {
+        height: auto;
+        padding: 16px;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 14px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .header-actions {
+        justify-self: center;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page {
+        padding: 24px 16px;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero h2 {
+        font-size: 38px;
+      }
+
+      .bottom-info {
+        grid-template-columns: 1fr;
+      }
+
+      th:nth-child(3),
+      td:nth-child(3) {
+        display: none;
+      }
+    }
+
+    body {
+      --text-main: #f7fbff;
+      --text-soft: #d9ead9;
+      --text-muted: #b9d0bd;
+      --glass: rgba(9, 24, 18, 0.82);
+      --glass-soft: rgba(255, 255, 255, 0.09);
+      --line: rgba(155, 231, 166, 0.28);
+      --accent: #b7f36d;
+      --accent-2: #5ee0b7;
+      --accent-3: #ffd166;
+      --button: linear-gradient(135deg, #1f7a3c, #5ee0b7);
+      --shadow: rgba(0, 0, 0, 0.34);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(183, 243, 109, 0.18), transparent 22%),
+        radial-gradient(circle at 86% 12%, rgba(255, 209, 102, 0.14), transparent 24%),
+        linear-gradient(180deg, #03130d 0%, #072116 52%, #020805 100%);
+      color: var(--text-main);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse at 50% 100%, rgba(5, 44, 22, 0.9) 0 12%, transparent 13%),
+        radial-gradient(ellipse at 50% 100%, rgba(12, 78, 39, 0.78) 0 18%, transparent 19%),
+        radial-gradient(circle, rgba(183, 243, 109, 0.35) 0 1px, transparent 1.7px);
+      background-position: 0 100%, 60px 100%, 0 0;
+      background-size: 220px 120px, 260px 145px, 118px 118px;
+      opacity: 0.68;
+    }
+
+    header {
+      background: var(--glass);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .logo-text span:nth-child(3),
+    nav,
+    .hero h2,
+    .side-card h3,
+    .player-name,
+    .my-stats strong {
+      color: var(--text-main);
+    }
+
+    .logo-text p,
+    .hero p,
+    .player-email,
+    .profile-row p,
+    .my-stats span,
+    .info-card p,
+    .empty {
+      color: var(--text-muted);
+    }
+
+    .lang-btn,
+    .theme-btn,
+    .user-profile {
+      background: var(--glass-soft);
+      border-color: var(--line);
+      color: var(--text-main);
+    }
+
+    .theme-btn {
+      background: var(--button);
+      color: white;
+      border: 0;
+    }
+
+    body.theme-day {
+      --text-main: #14351d;
+      --text-soft: #315c36;
+      --text-muted: #4b704c;
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-soft: rgba(255, 255, 255, 0.68);
+      --line: rgba(60, 132, 67, 0.22);
+      --accent: #2e8f42;
+      --accent-2: #26aeb3;
+      --accent-3: #f5a623;
+      --button: linear-gradient(135deg, #2e8f42, #26aeb3);
+      --shadow: rgba(42, 91, 43, 0.18);
+      background:
+        radial-gradient(circle at 16% 10%, rgba(255, 225, 133, 0.48), transparent 18%),
+        radial-gradient(circle at 86% 18%, rgba(112, 205, 232, 0.22), transparent 24%),
+        linear-gradient(180deg, #fff9d7 0%, #e2f9cd 36%, #b8eeb9 70%, #83c879 100%);
+    }
+
+    body.theme-day::before {
+      background-image:
+        radial-gradient(ellipse at 20% 18%, rgba(255, 255, 255, 0.42) 0 8%, transparent 9%),
+        radial-gradient(ellipse at 78% 22%, rgba(255, 255, 255, 0.34) 0 9%, transparent 10%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.56) 0 1px, transparent 1.9px);
+      background-position: 0 0, 0 0, 0 0;
+      background-size: 100% 100%, 100% 100%, 118px 118px;
+      opacity: 0.72;
+    }
+
+    .login-btn,
+    .tab.active,
+    #logoutBtn,
+    .view-more {
+      background: var(--button);
+      color: white;
+      border: 0;
+      box-shadow: 0 10px 24px var(--shadow);
+    }
+
+    .hero {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(183,243,109,0.08));
+      box-shadow: 0 18px 46px var(--shadow);
+    }
+
+    .tab,
+    .leaderboard-card,
+    .side-card,
+    .info-card {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      color: var(--text-main);
+      box-shadow: 0 14px 34px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .tab {
+      color: var(--text-main);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    td {
+      border-bottom: 1px solid rgba(155, 231, 166, 0.16);
+    }
+
+    tbody tr {
+      background: rgba(255, 255, 255, 0.04);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(183, 243, 109, 0.1);
+      transform: translateY(-1px);
+    }
+
+    tbody tr:nth-child(1),
+    tbody tr:nth-child(2),
+    tbody tr:nth-child(3) {
+      background: rgba(255, 209, 102, 0.12);
+    }
+
+    .game-name,
+    .filter-row,
+    .point-row {
+      color: var(--text-soft);
+    }
+
+    .points,
+    .point-row strong,
+    .info-card h4 {
+      color: var(--accent-3);
+    }
+
+    .filter-row.active {
+      background: rgba(183, 243, 109, 0.14);
+      color: var(--text-main);
+    }
+
+    .avatar,
+    .profile-row img,
+    .user-profile img {
+      border-color: var(--accent-3);
+    }
+
+    .falling-leaves {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .falling-leaves .leaf {
+      position: absolute;
+      top: -8vh;
+      width: 16px;
+      height: 24px;
+      border-radius: 100% 0 100% 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 34%),
+        linear-gradient(135deg, var(--accent), var(--accent-3));
+      box-shadow: 0 0 18px rgba(183, 243, 109, 0.32);
+      opacity: 0.32;
+      transform-origin: 50% 20%;
+      animation: leafFall var(--fall-duration, 16s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+    }
+
+    .falling-leaves .leaf::after {
+      content: "";
+      position: absolute;
+      left: 48%;
+      top: 3px;
+      width: 1px;
+      height: 18px;
+      background: rgba(247, 251, 255, 0.28);
+      transform: rotate(18deg);
+      opacity: 0.55;
+    }
+
+    .falling-leaves .leaf:nth-child(1) { left: 6%; --fall-duration: 19s; --fall-delay: -4s; }
+    .falling-leaves .leaf:nth-child(2) { left: 18%; --fall-duration: 15s; --fall-delay: -10s; width: 13px; height: 20px; }
+    .falling-leaves .leaf:nth-child(3) { left: 34%; --fall-duration: 22s; --fall-delay: -7s; opacity: 0.24; }
+    .falling-leaves .leaf:nth-child(4) { left: 49%; --fall-duration: 17s; --fall-delay: -14s; width: 12px; height: 19px; }
+    .falling-leaves .leaf:nth-child(5) { left: 63%; --fall-duration: 21s; --fall-delay: -2s; }
+    .falling-leaves .leaf:nth-child(6) { left: 78%; --fall-duration: 16s; --fall-delay: -11s; width: 14px; height: 21px; }
+    .falling-leaves .leaf:nth-child(7) { left: 91%; --fall-duration: 24s; --fall-delay: -6s; opacity: 0.22; }
+
+    @keyframes leafFall {
+      0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+      }
+      35% {
+        transform: translate3d(38px, 38vh, 0) rotate(118deg);
+      }
+      70% {
+        transform: translate3d(-24px, 76vh, 0) rotate(244deg);
+      }
+      100% {
+        transform: translate3d(30px, 112vh, 0) rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .falling-leaves .leaf {
+        animation: none;
+        display: none;
+      }
+    }
+
+    body {
+      cursor: none;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      pointer-events: none;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity 180ms ease, width 180ms ease, height 180ms ease, border-color 180ms ease;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-3);
+      box-shadow: 0 0 16px var(--accent-3);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 2px solid color-mix(in srgb, var(--accent-2) 70%, transparent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    body.cursor-active .cursor-ring {
+      width: 48px;
+      height: 48px;
+      border-color: var(--accent-3);
+    }
+
+    a,
+    button,
+    .filter-row,
+    .tab,
+    .leaderRow {
+      cursor: none;
+    }
+
+    @media (pointer: coarse) {
+      body,
+      a,
+      button,
+      .filter-row,
+      .tab,
+      .leaderRow {
+        cursor: auto;
+      }
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="falling-leaves" aria-hidden="true">
+    <span class="leaf"></span>
+    <span class="leaf"></span>
+    <span class="leaf"></span>
+    <span class="leaf"></span>
+    <span class="leaf"></span>
+    <span class="leaf"></span>
+    <span class="leaf"></span>
+  </div>
+  <header>
+    <a class="logo" href="HomePage.html">
+      <div class="logo-mark">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+      </div>
+
+      <div class="logo-text">
+        <h1>
+          <span>za</span><span>t</span><span>.am</span>
+        </h1>
+        <p>शब्दम् मम प्रेरणम्</p>
+      </div>
+    </a>
+
+    <nav>
+      <a href="HomePage.html">Games</a>
+      <a href="About.html">About</a>
+      <a href="Resources.html">Resources</a>
+      <a href="Leaderboard.html" class="active">Leaderboard</a>
+      <a href="Contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" type="button">Night</button>
+      <button class="lang-btn" id="langBtn" >🌐 EN / SA</button>
+
+      <button class="login-btn" id="loginBtn">↪ Login</button>
+
+      <div class="user-profile" id="userProfile">
+        <img
+          id="userAvatar"
+          src="https://ui-avatars.com/api/?name=User&background=ffe1a5&color=09264a"
+          alt="User Avatar"
+        >
+        <span id="userName"></span>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="trophy">🏆</div>
+      <div>
+        <h2>Leaderboard</h2>
+        <p>
+          Compete, Learn & Climb the Ranks!<br>
+          Top players across all Sanskrit learning games.
+        </p>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div>
+        <div class="tabs">
+          <button class="tab active" data-game="all">📊 All Games</button>
+          <button class="tab" data-game="classic15">🧩 Classic 15</button>
+          <button class="tab" data-game="ticTacToe">❌ Tic Tac Toe</button>
+          <button class="tab" data-game="rps">✂️ RPS</button>
+          <button class="tab" data-game="laddersSnakes">🎲 Ladders & Snakes</button>
+        </div>
+
+        <div class="leaderboard-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Game</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+
+            <tbody id="leaderboardBody">
+              <tr>
+                <td colspan="4" class="empty">Loading leaderboard...</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="view-more" id="viewMoreBtn">View More</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h3>My Rank</h3>
+
+          <div class="profile-row">
+            <img
+              id="myPhoto"
+              src="https://ui-avatars.com/api/?name=You&background=ffe1a5&color=09264a"
+              alt="My Avatar"
+            >
+            <div>
+              <h4 id="myName">You</h4>
+              <p id="myEmail">Please login</p>
+            </div>
+          </div>
+
+          <div class="my-stats">
+            <div>
+              <strong id="myRank">--</strong>
+              <span>Rank</span>
+            </div>
+
+            <div>
+              <strong id="myScore">0 ⭐</strong>
+              <span>Points</span>
+            </div>
+
+            <div>
+              <strong id="myGame">--</strong>
+              <span>Game</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>🎮 Filter by Game</h3>
+          <div class="filter-row active" data-side-game="all"><span>All Games</span><span>All</span></div>
+          <div class="filter-row" data-side-game="classic15"><span>Classic 15 Puzzle</span><span>All</span></div>
+          <div class="filter-row" data-side-game="rps"><span>Rock, Paper, Scissors</span><span>All</span></div>
+          <div class="filter-row" data-side-game="ticTacToe"><span>Tic Tac Toe</span><span>All</span></div>
+          <div class="filter-row" data-side-game="memory"><span>Memory Match</span><span>All</span></div>
+          <div class="filter-row" data-side-game="laddersSnakes"><span>Ladders & Snakes</span><span>All</span></div>
+        </div>
+
+        <div class="side-card">
+          <h3>⭐ How Points Work</h3>
+          <div class="point-row"><span>Win Game</span><strong>+100</strong></div>
+          <div class="point-row"><span>Complete Level</span><strong>+50</strong></div>
+          <div class="point-row"><span>Daily Bonus</span><strong>+20</strong></div>
+          <div class="point-row"><span>Win Streak 3+</span><strong>+30</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-info">
+      <div class="info-card">
+        <div class="info-icon">🎓</div>
+        <div>
+          <h4>Learn Sanskrit</h4>
+          <p>Improve your vocabulary and language skills.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🎮</div>
+        <div>
+          <h4>Play & Practice</h4>
+          <p>Interactive games make learning fun.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🏆</div>
+        <div>
+          <h4>Track Progress</h4>
+          <p>Compete and improve your scores.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">👥</div>
+        <div>
+          <h4>Community</h4>
+          <p>Join learners and share achievements.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      auth,
+      db,
+      provider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      limit
+    } from "./firebase-config.js";
+
+    const loginBtn = document.getElementById("loginBtn");
+    const userProfile = document.getElementById("userProfile");
+    const userAvatar = document.getElementById("userAvatar");
+    const userName = document.getElementById("userName");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const leaderboardBody = document.getElementById("leaderboardBody");
+    const viewMoreBtn = document.getElementById("viewMoreBtn");
+
+    const myPhoto = document.getElementById("myPhoto");
+    const myName = document.getElementById("myName");
+    const myEmail = document.getElementById("myEmail");
+    const myRank = document.getElementById("myRank");
+    const myScore = document.getElementById("myScore");
+    const myGame = document.getElementById("myGame");
+
+    const tabButtons = document.querySelectorAll(".tab");
+    const sideFilterRows = document.querySelectorAll(".filter-row");
+
+    let currentUser = null;
+    let currentGameFilter = "all";
+    let allScores = [];
+    let visibleCount = 7;
+
+    const themeBtn = document.getElementById("themeBtn");
+    const langBtn = document.getElementById("langBtn");
+
+    let currentLanguage =
+        localStorage.getItem("zatamLanguage") || "en";
+    let currentTheme =
+        localStorage.getItem("zatamForestTheme") || "night";
+
+    
+    const translations = {
+        en: {
+            games: "Games",
+            about: "About",
+            resources: "Resources",
+            leaderboard: "Leaderboard",
+            contact: "Contact",
+            title: "Leaderboard",
+            subtitle:"Compete, Learn & Climb the Ranks!<br>Top players across all Sanskrit learning games.",
+            allGames: "📊 All Games",
+            classic15: "🧩 Classic 15",
+            ticTacToe: "❌ Tic Tac Toe",
+            rps: "✂️ RPS",
+            rank: "Rank",
+            player: "Player",
+            game: "Game",
+            points: "Points",
+
+            myRank: "My Rank",
+
+            login: "↪ Login",
+            logout: "Logout",
+
+            pleaseLogin: "Please login",
+
+            filterByGame: "🎮 Filter by Game",
+
+            howPoints: "⭐ How Points Work",
+
+            winGame: "Win Game",
+            completeLevel: "Complete Level",
+            dailyBonus: "Daily Bonus",
+            winStreak: "Win Streak 3+",
+
+            langButton: "🌐 EN / SA"
+            },
+
+        sa: {
+            games: "क्रीडाः",
+            about: "विषये",
+            resources: "संसाधनानि",
+            leaderboard: "श्रेष्ठसूची",
+            contact: "सम्पर्कः",
+            title: "श्रेष्ठसूची",
+            subtitle:"स्पर्धां कुरु, शिक्षस्व, स्थानं वर्धय।<br>सर्वासु संस्कृतक्रीडासु श्रेष्ठाः क्रीडकाः।",
+
+            allGames: "📊 सर्वाः क्रीडाः",
+            classic15: "🧩 १५ प्रहेलिका",
+            ticTacToe: "❌ त्रिरेखा",
+            rps: "✂️ शिला पत्रम्",
+
+            rank: "स्थानम्",
+            player: "क्रीडकः",
+            game: "क्रीडा",
+            points: "अङ्काः",
+
+            myRank: "मम स्थानम्",
+
+            login: "↪ प्रवेशः",
+            logout: "निर्गमः",
+
+            pleaseLogin: "कृपया प्रवेशं कुरु",
+
+            filterByGame: "🎮 क्रीडया छानय",
+
+            howPoints: "⭐ अङ्काः कथं कार्यं कुर्वन्ति",
+
+            winGame: "क्रीडायां जयः",
+            completeLevel: "स्तरं समाप्तम्",
+            dailyBonus: "दैनिक लाभः",
+            winStreak: "जयश्रृङ्खला ३+",
+
+            langButton: "🌐 SA / EN"
+        }
+    };
+
+    function getDefaultAvatar(name = "User") {
+      return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ffe1a5&color=09264a`;
+    }
+
+    function getSafeGooglePhoto(photoURL) {
+      if (!photoURL) return "";
+
+      return photoURL
+        .replace("=s96-c", "=s200-c")
+        .replace("=s64-c", "=s200-c")
+        .replace("=s48-c", "=s200-c");
+    }
+
+    function setAvatar(imgElement, user) {
+      const name = user?.displayName || "User";
+      const googlePhoto = getSafeGooglePhoto(user?.photoURL);
+
+      imgElement.alt = name;
+      imgElement.src = googlePhoto || getDefaultAvatar(name);
+
+      imgElement.onerror = () => {
+        imgElement.onerror = null;
+        imgElement.src = getDefaultAvatar(name);
+      };
+    }
+
+    function getPlayerAvatar(photoURL, playerName) {
+      const safePhoto = getSafeGooglePhoto(photoURL);
+
+      if (safePhoto) {
+        return safePhoto;
+      }
+
+      return getDefaultAvatar(playerName || "Player");
+    }
+
+    loginBtn.addEventListener("click", async () => {
+      try {
+        const result = await signInWithPopup(auth, provider);
+        console.log("Login success:", result.user);
+      } catch (error) {
+        console.error("Login error code:", error.code);
+        console.error("Login error message:", error.message);
+        alert("Login failed: " + error.code);
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+      } catch (error) {
+        console.error("Logout error:", error);
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+
+      if (user) {
+        loginBtn.style.display = "none";
+        userProfile.style.display = "flex";
+
+        setAvatar(userAvatar, user);
+        setAvatar(myPhoto, user);
+
+        userName.textContent = user.displayName || "Player";
+        myName.textContent = user.displayName || "You";
+        myEmail.textContent = user.email || "";
+
+        localStorage.setItem("zatamUserId", user.uid);
+        localStorage.setItem("zatamUserName", user.displayName || "Player");
+        localStorage.setItem("zatamUserEmail", user.email || "");
+        localStorage.setItem("zatamUserPhoto", getSafeGooglePhoto(user.photoURL) || getDefaultAvatar(user.displayName || "Player"));
+      } else {
+        loginBtn.style.display = "flex";
+        userProfile.style.display = "none";
+
+        userAvatar.src = getDefaultAvatar("User");
+        userName.textContent = "";
+
+        myPhoto.src = getDefaultAvatar("You");
+        myName.textContent = "You";
+        myEmail.textContent = "Please login";
+        myRank.textContent = "--";
+        myScore.textContent = "0 ⭐";
+        myGame.textContent = "--";
+
+        localStorage.removeItem("zatamUserId");
+        localStorage.removeItem("zatamUserName");
+        localStorage.removeItem("zatamUserEmail");
+        localStorage.removeItem("zatamUserPhoto");
+      }
+
+      await loadLeaderboard();
+    });
+
+    async function loadLeaderboard() {
+      try {
+        const q = query(
+          collection(db, "leaderboard"),
+          orderBy("score", "desc"),
+          limit(100)
+        );
+
+        const snapshot = await getDocs(q);
+
+        allScores = [];
+
+        snapshot.forEach((docSnap) => {
+          allScores.push({
+            id: docSnap.id,
+            ...docSnap.data()
+          });
+        });
+
+        renderLeaderboard();
+      } catch (error) {
+        console.error("Leaderboard loading error:", error);
+
+        leaderboardBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="empty">
+              Failed to load leaderboard. Please check Firestore rules or field names.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderLeaderboard() {
+      const filteredScores = getFilteredScores();
+
+      leaderboardBody.innerHTML = "";
+
+      if (filteredScores.length === 0) {
+        leaderboardBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="empty">No leaderboard data yet.</td>
+          </tr>
+        `;
+
+        viewMoreBtn.style.display = "none";
+        updateMyRank(filteredScores);
+        return;
+      }
+
+      const visibleScores = filteredScores.slice(0, visibleCount);
+
+      visibleScores.forEach((player, index) => {
+        const rank = index + 1;
+        const medal = getRankDisplay(rank);
+
+        const playerName = player.playerName || player.name || "Player";
+        const email = player.email || "";
+        const score = player.score || player.points || 0;
+        const gameName = player.gameName || "Unknown Game";
+        const photoURL = player.photoURL || "";
+        const avatarURL = getPlayerAvatar(photoURL, playerName);
+
+        leaderboardBody.innerHTML += `
+          <tr>
+            <td class="rank">${medal}</td>
+
+            <td>
+              <div class="player-cell">
+                <img
+                  class="avatar"
+                  src="${avatarURL}"
+                  alt="${escapeHTML(playerName)}"
+                  onerror="this.onerror=null;this.src='${getDefaultAvatar(playerName)}';"
+                >
+
+                <div>
+                  <div class="player-name">${escapeHTML(playerName)}</div>
+                  <div class="player-email">${escapeHTML(email)}</div>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="game-name">${escapeHTML(gameName)}</div>
+            </td>
+
+            <td class="points">${Number(score).toLocaleString()} ⭐</td>
+          </tr>
+        `;
+      });
+
+      viewMoreBtn.style.display = filteredScores.length > visibleCount ? "block" : "none";
+
+      updateMyRank(filteredScores);
+    }
+
+    function getFilteredScores() {
+      if (currentGameFilter === "all") {
+        return allScores;
+      }
+
+      return allScores.filter((item) => item.gameId === currentGameFilter);
+    }
+
+    function updateMyRank(filteredScores) {
+      if (!currentUser) {
+        return;
+      }
+
+      const currentUserId = currentUser.uid;
+
+      const userIndex = filteredScores.findIndex((item) => {
+        return item.userId === currentUserId || item.uid === currentUserId;
+      });
+
+      if (userIndex === -1) {
+        myRank.textContent = "--";
+        myScore.textContent = "0 ⭐";
+        myGame.textContent = "--";
+        return;
+      }
+
+      const myData = filteredScores[userIndex];
+
+      myRank.textContent = userIndex + 1;
+      myScore.textContent = `${Number(myData.score || myData.points || 0).toLocaleString()} ⭐`;
+      myGame.textContent = getShortGameName(myData.gameName || "--");
+    }
+
+    function getRankDisplay(rank) {
+      if (rank === 1) return "🥇";
+      if (rank === 2) return "🥈";
+      if (rank === 3) return "🥉";
+      return rank;
+    }
+
+    function getShortGameName(gameName) {
+      if (gameName.includes("Classic")) return "Puzzle";
+      if (gameName.includes("Tic")) return "Tic";
+      if (gameName.includes("Rock")) return "RPS";
+      return gameName;
+    }
+
+    function setGameFilter(gameId) {
+      currentGameFilter = gameId;
+      visibleCount = 7;
+
+      tabButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.game === gameId);
+      });
+
+      sideFilterRows.forEach((row) => {
+        row.classList.toggle("active", row.dataset.sideGame === gameId);
+      });
+
+      renderLeaderboard();
+    }
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setGameFilter(button.dataset.game);
+      });
+    });
+
+    sideFilterRows.forEach((row) => {
+      row.addEventListener("click", () => {
+        setGameFilter(row.dataset.sideGame);
+      });
+    });
+
+    viewMoreBtn.addEventListener("click", () => {
+      visibleCount += 5;
+      renderLeaderboard();
+    });
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function updateLanguage() {
+        const t = translations[currentLanguage];
+
+        const navLinks = document.querySelectorAll("nav a");
+
+        navLinks[0].textContent = t.games;
+        navLinks[1].textContent = t.about;
+        navLinks[2].textContent = t.resources;
+        navLinks[3].textContent = t.leaderboard;
+        navLinks[4].textContent = t.contact;
+
+    document.querySelector(".hero h2").innerHTML =
+        t.title;
+
+    document.querySelector(".hero p").innerHTML =
+        t.subtitle;
+
+    document.querySelector('[data-game="all"]').textContent =
+        t.allGames;
+
+    document.querySelector('[data-game="classic15"]').textContent =
+        t.classic15;
+
+    document.querySelector('[data-game="ticTacToe"]').textContent =
+        t.ticTacToe;
+
+    document.querySelector('[data-game="rps"]').textContent =
+        t.rps;
+
+    const headers = document.querySelectorAll("th");
+
+    headers[0].textContent = t.rank;
+    headers[1].textContent = t.player;
+    headers[2].textContent = t.game;
+    headers[3].textContent = t.points;
+
+    document.querySelectorAll(".side-card h3")[0].textContent =
+    t.myRank;
+
+    document.querySelectorAll(".side-card h3")[1].textContent =
+        t.filterByGame;
+
+    document.querySelectorAll(".side-card h3")[2].textContent =
+        t.howPoints;
+
+    document.querySelectorAll(".point-row span")[0].textContent =
+        t.winGame;
+
+    document.querySelectorAll(".point-row span")[1].textContent =
+        t.completeLevel;
+
+    document.querySelectorAll(".point-row span")[2].textContent =
+        t.dailyBonus;
+
+    document.querySelectorAll(".point-row span")[3].textContent =
+        t.winStreak;
+
+    langBtn.textContent = t.langButton;
+
+    if (!currentUser) {
+        myEmail.textContent = t.pleaseLogin;
+    }
+
+    localStorage.setItem(
+        "zatamLanguage",
+        currentLanguage
+    );
+    }
+
+    function applyTheme() {
+      const isDay = currentTheme === "day";
+      document.body.classList.toggle("theme-day", isDay);
+      themeBtn.textContent = isDay ? "Day" : "Night";
+      localStorage.setItem("zatamForestTheme", currentTheme);
+    }
+
+    themeBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "day" ? "night" : "day";
+      applyTheme();
+    });
+
+    langBtn.addEventListener("click", () => {
+    currentLanguage =
+        currentLanguage === "en"
+        ? "sa"
+        : "en";
+
+    updateLanguage();
+    });
+
+    applyTheme();
+    updateLanguage();
+
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+    let cursorX = window.innerWidth / 2;
+    let cursorY = window.innerHeight / 2;
+    let ringX = cursorX;
+    let ringY = cursorY;
+
+    window.addEventListener("mousemove", (event) => {
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      cursorDot.style.left = `${cursorX}px`;
+      cursorDot.style.top = `${cursorY}px`;
+    });
+
+    document.querySelectorAll("a, button, .filter-row, .tab, .leaderRow, .side-card, .info-card").forEach((element) => {
+      element.addEventListener("pointerenter", () => document.body.classList.add("cursor-active"));
+      element.addEventListener("pointerleave", () => document.body.classList.remove("cursor-active"));
+    });
+
+    function animateGlobalCursor() {
+      ringX += (cursorX - ringX) * 0.18;
+      ringY += (cursorY - ringY) * 0.18;
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+      requestAnimationFrame(animateGlobalCursor);
+    }
+
+    animateGlobalCursor();
+
+  </script>
+</body>
+</html>
