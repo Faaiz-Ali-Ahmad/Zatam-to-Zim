@@ -1,10 +1,12 @@
 <div align="center">
 
+<a href="https://zatam-to-zim.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Faaiz-Ali-Ahmad/Faaiz-Ali-Ahmad/main/assets/project-zatam-light.svg"/><img src="https://raw.githubusercontent.com/Faaiz-Ali-Ahmad/Faaiz-Ali-Ahmad/main/assets/project-zatam.svg" width="560" alt="Zatam to Zim"/></picture></a>
+
 # 🕉️ Zatam to Zim: Learn Sanskrit Through Games
 
 **A browser arcade of educational games that make learning Sanskrit fun.**
 
-### [▶ Play now](https://zatam-to-zim.vercel.app)
+### [▶ Play now in your browser](https://zatam-to-zim.vercel.app)
 
 [![CodeQL](https://github.com/Faaiz-Ali-Ahmad/Zatam-to-Zim/actions/workflows/codeql.yml/badge.svg)](https://github.com/Faaiz-Ali-Ahmad/Zatam-to-Zim/actions/workflows/codeql.yml)
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
@@ -49,5 +51,13 @@ npm run dev        # → http://localhost:4173
 ## ☁️ Deploy
 Deployed on **Vercel** as a static site. `vercel.json` maps the root URL to `HomePage.html`.
 
+
+Built on top of the [zat.am](https://zat.am) Sanskrit project.
+
 ---
-Made by **[Faaiz Ali Ahmad](https://github.com/Faaiz-Ali-Ahmad)** · Built on top of the [zat.am](https://zat.am) Sanskrit project.
+
+<div align="center">
+
+Made by **[Faaiz Ali Ahmad](https://github.com/Faaiz-Ali-Ahmad)** · [Portfolio](https://faaiz-ali-ahmad-portfolio.vercel.app) · [Pixel room](https://faaiz-ali-ahmad.github.io/) · [LinkedIn](https://www.linkedin.com/in/faaiz-ali-ahmad/) · [Let's collaborate](https://faaiz-ali-ahmad.github.io/Faaiz-Ali-Ahmad/)
+
+</div>
